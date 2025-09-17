@@ -1,31 +1,33 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/DGhYuEuO)
-| Name | NRP | Class |
-| ---- | --- | ----- |
-| ...  | ... | ...   |
+| Name           | NRP        | Class |
+|----------------|------------|-------|
+| Christina Tan  | 5025241060 | B     |
 
 ## Task 1
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{Ja0G_Bbbb4ng3t_S1_BUHHH9Q2N5KS6L3LB1FXC8MHL9472A0xl0vel15dcozrxszk1c0bk12ipkbb0_4c94b1853c636f4fc964c07af376bfea}`
+
+  ![flag1](/praktikumwireshark/1/flag1.png)
 
 > a. Berapa banyak packet yang terekam pada file pcapng?
 
 > _a. How many packets are recorded in the pcapng file?_
 
-**Answer:** `put your answer here`
+**Answer:** `9596`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `Tidak perlu filter.`
 
 - Explanation
 
-  `put your explanation here`
+  `Saat buka file pcap langsung kelihatan jumlah packetnya yaitu 9596.`
 
 - Output result
 
-  `put your output result here`
+  ![1a](/praktikumwireshark/1/1a.png)
 
 <br>
 <br>
@@ -34,19 +36,19 @@
 
 > _b. How many types of protocol (totals) are recorded in the traffic?_
 
-**Answer:** `put your answer here`
+**Answer:** `12`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `Statistics => Protocol Hierarchy`
 
 - Explanation
 
-  `put your explanation here`
+  `Pergi ke Statistics, lalu pilih Protocol Hierarchy, akan terlihat informasi mengenai paket. Jumlah protokol ada 12.`
 
 - Output result
 
-  `put your output result here`
+  ![1b](/praktikumwireshark/1/1bcd.png)
 
 <br>
 <br>
@@ -55,19 +57,19 @@
 
 > _c. How many types of TCP-based applications protocol are recorded in the traffic?_
 
-**Answer:** `put your answer here`
+**Answer:** `8`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `Statistics => Protocol Hierarchy`
 
 - Explanation
 
-  `put your explanation here`
+  `Pergi ke Statistics, lalu pilih Protocol Hierarchy, akan terlihat informasi mengenai paket. Jumlah protokol berbasis TCP ada 8.`
 
 - Output result
 
-  `put your output result here`
+  ![1c](/praktikumwireshark/1/1bcd.png)
 
   <br>
   <br>
@@ -76,43 +78,48 @@
 
 > _d. How many packets with pure TCP protocol are recorded in the traffic (without data)?_
 
-**Answer:** `put your answer here`
+**Answer:** `3223`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `Statistics => Protocol Hierarchy`
 
 - Explanation
 
-  `put your explanation here`
+  `Pergi ke Statistics, lalu pilih Protocol Hierarchy, akan terlihat informasi mengenai paket. Jumlah paket dengan protokol TCP murni ada 3223 (lihat di end packets TCP).`
 
 - Output result
 
-  `put your output result here`
+  ![1d](/praktikumwireshark/1/1bcd.png)
+
+  <br>
+  <br>
 
 ## Task 2
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{N1c3_0ne_b4nggg_WDKUCCFKFYyuMM13ysczlycxdlualplryturpc3r4t0ps97487169117728804336_488f242cf8e053fefad20e9edfe50a8d}`
+  
+  ![flag2](/praktikumwireshark/2/flag2.png)
 
 > a. Berapa banyak packet berhasil yang berbasis murni TCP dan memiliki flag [ACK]?
 
 > _a. How many packets succeed that are pure TCP based and have [ACK] flag?_
 
-**Answer:** `put your answer here`
+**Answer:** `3209`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `tcp.len == 0 && tcp.flags.ack == 1 && !tcp.analysis.ack_lost_segment`
 
 - Explanation
 
-  `put your explanation here`
+  `Untuk filter paket TCP murni pakai tcp.len==0 karena TCP murni tidak membawa data. Paket yang memiliki flag ACK difilter dengan tcp.flags.ack==1. Lalu, !tcp.analysis.ack_lost_segment untuk memfilter paket yang valid/tidak hilang.`
 
 - Output result
 
-  `put your output result here`
+  ![2a](/praktikumwireshark/2/2a.png)
 
   <br>
   <br>
@@ -121,19 +128,19 @@
 
 > _b. How many packets succeed that are pure TCP based and have only [ACK] flag?_
 
-**Answer:** `put your answer here`
+**Answer:** `3172`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `tcp.len == 0 && tcp.flags.ack == 1 && tcp.flags.syn == 0 && tcp.flags.fin == 0 && tcp.flags.push == 0 &&  !tcp.analysis.ack_lost_segment && !tcp.analysis.retransmission && !tcp.analysis.lost_segment`
 
 - Explanation
 
-  `put your explanation here`
+  `Untuk filter paket TCP murni pakai tcp.len==0 karena TCP murni tidak membawa data. Paket yang hanya memiliki flag ACK difilter dengan tcp.flags.ack==1 dan flag lain == 0. Lalu, !tcp.analysis.ack_lost_segment && !tcp.analysis.retransmission && !tcp.analysis.lost_segment untuk filter segmen yang valid/tidak hilang.`
 
 - Output result
 
-  `put your output result here`
+  ![2b](/praktikumwireshark/2/2b.png)
 
   <br>
   <br>
@@ -142,46 +149,48 @@
 
 > _c. How many packets succeed that are pure TCP based and contain flags other than just [ACK] flag?_
 
-**Answer:** `put your answer here`
+**Answer:** `49`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `!tcp.flags==0x10 && !http && !vnc && !telnet && !hipercontracer && !sigcomp && !thrift && !data`
 
 - Explanation
 
-  `put your explanation here`
+  `!tcp.flags==0x10 akan memfilter paket-paket yang hanya memiliki flag ACK. !http && !vnc && !telnet && !hipercontracer && !sigcomp && !thrift && !data untuk memfilter paket yang tidak memiliki protokol tersebut, karena yang diminta hanya paket yang berbasis murni TCP.`
 
 - Output result
 
-  `put your output result here`
+  ![2c](/praktikumwireshark/2/2c.png)
 
   <br>
-  <br>
+  <br> 
 
 ## Task 3
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{Wow_Y0uU_h4V33e_d0n3_444_90od_j0bB_3Y1BQg0d1Lk3k4a2w2ovq5vekexuyyt1l_350c0c2d553f471023a3f5f633f88e13}`
+
+  ![flag3](/praktikumwireshark/3/flag3.png)
 
 > a. Pada port berapa client telnet terbuka?
 
 > _a. In what port is the telnet client open?_
 
-**Answer:** `put your answer here`
+**Answer:** `54184`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `telnet`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, lihat ke salah satu paket dan lihat src portnya yaitu 54184.`
 
 - Output result
 
-  `put your output result here`
+  ![3a](/praktikumwireshark/3/3a.png)
 
   <br>
   <br>
@@ -190,19 +199,19 @@
 
 > _b. How many bytes of the response files are sent from the server?_
 
-**Answer:** `put your answer here`
+**Answer:** `1449`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `telnet`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, follow tcp stream ke salah satu paket. Di bawah, terlihat bahwa dari ip server ke ip client ada 1449 bytes.`
 
 - Output result
 
-  `put your output result here`
+  ![3b](/praktikumwireshark/3/3b.png)
 
   <br>
   <br>
@@ -211,19 +220,19 @@
 
 > _c. What telnet client's username is used to connect with the server?_
 
-**Answer:** `put your answer here`
+**Answer:** `jovyan`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `telnet`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, follow tcp stream ke salah satu paket, terdapat username jovyan.`
 
 - Output result
 
-  `put your output result here`
+  ![3c](/praktikumwireshark/3/3cd.png)
 
   <br>
   <br>
@@ -232,19 +241,19 @@
 
 > _d. What is the telnet client's password?_
 
-**Answer:** `put your answer here`
+**Answer:** `123`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `telnet`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, follow tcp stream ke salah satu paket, terdapat username jovyan dan passwordnya 123.`
 
 - Output result
 
-  `put your output result here`
+  ![3c](/praktikumwireshark/3/3cd.png)
 
   <br>
   <br>
@@ -253,25 +262,27 @@
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{G04t__a4n4liz333er_NR5748Z4CAYCEVFDfZ64fr0gd89a4unu2ro1h81r3ys675889818_76f51819426fa4df79bedfc692ddd94}`
+
+  ![flag4](/praktikumwireshark/4/flag4.png)
 
 > a. Apa perintah pertama yang ditulis client pada koneksi telnet?
 
 > _a. What is the first command that client wrote on telnet connection?_
 
-**Answer:** `put your answer here`
+**Answer:** `echo`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `telnet`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, follow tcp stream ke salah satu paket, terlihat bahwa perintah pertama yang dilakukan user adalah echo.`
 
 - Output result
 
-  `put your output result here`
+  ![4a](/praktikumwireshark/4/4abc.png)
 
   <br>
   <br>
@@ -280,19 +291,19 @@
 
 > _b. What is the name of .txt file on the server (write with the extension)?_
 
-**Answer:** `put your answer here`
+**Answer:** `test.txt`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `telnet`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, follow tcp stream ke salah satu paket, terlihat bahwa terdapat file test.txt saat client menjalankan ls.`
 
 - Output result
 
-  `put your output result here`
+  ![4b](/praktikumwireshark/4/4abc.png)
 
   <br>
   <br>
@@ -301,19 +312,19 @@
 
 > _c. What is the first word that the client inserted into the previous file?_
 
-**Answer:** `put your answer here`
+**Answer:** `Jarkom`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `telnet`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, follow tcp stream ke salah satu paket, terlihat bahwa client menjalankan echo "Jarkom gampang" ke file test.txt.`
 
 - Output result
 
-  `put your output result here`
+  ![4c](/praktikumwireshark/4/4abc.png)
 
   <br>
   <br>
@@ -322,25 +333,27 @@
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{n4il0ng_m1lk_dr4g000n_1FI77I5BV1MTM6U5RYOPEBCX3VA2JAcr0cn46cy52jvtxupyt9ob72b432_235ad437e3b8688e1ac963358c20b97c}`
+
+  ![flag5](/praktikumwireshark/5/flag5.png)
 
 > a. Berapa banyak packet berbasis HTTP yang terekam pada file pcapng?
 
 > _a. How many HTTP packets are recorded in the pcapng file?_
 
-**Answer:** `put your answer here`
+**Answer:** `298`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `http`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, terlihat bahwa jumlah paket adalah 298.`
 
 - Output result
 
-  `put your output result here`
+  ![5a](/praktikumwireshark/5/5a.png)
 
   <br>
   <br>
@@ -349,19 +362,19 @@
 
 > _b. How many response HTTP packets are recorded in the traffic?_
 
-**Answer:** `put your answer here`
+**Answer:** `149`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `http.response`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter telnet, terlihat bahwa jumlah paket adalah 149.`
 
 - Output result
 
-  `put your output result here`
+  ![5b](/praktikumwireshark/5/5b.png)
 
   <br>
   <br>
@@ -370,19 +383,20 @@
 
 > _c. How many HTTP packets that succeed?_
 
-**Answer:** `put your answer here`
+**Answer:** `296`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `http && tcp.len>0 atau http && tcp.len > 0 && !tcp.analysis.retransmission && !tcp.analysis.fast_retransmission && !tcp.analysis.out_of_order && !tcp.analysis.lost_segment && !tcp.analysis.keep_alive && !tcp.analysis.zero_window_probe`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah filter http && tcp.len>0, terdapat 298 paket, dikurangi 2 paket yang gagal (ditandai dengan label hitam), sehingga total paket ada 296. Jika ingin praktis, pakai filter kedua yang hasilnya ada 296 paket.`
 
 - Output result
 
-  `put your output result here`
+  ![5c](/praktikumwireshark/5/5c1.png)
+  ![5c](/praktikumwireshark/5/5c2.png)
 
   <br>
   <br>
@@ -391,46 +405,50 @@
 
 > _d. What is the client HTTP IP Address in connection with other local machine?_
 
-**Answer:** `put your answer here`
+**Answer:** `172.16.16.101`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `http`
 
 - Explanation
-
-  `put your explanation here`
+  
+  `Setelah filter http, terlihat ip client yaitu 172.16.16.101.`
 
 - Output result
 
-  `put your output result here`
+  ![5d](/praktikumwireshark/5/5d.png)
 
   <br>
-  <br>
+  <br> 
 
 ## Task 6
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{br0mb44rdin0u_Cr0ccc0c0c0cd11101_3066249546awaesa36f0wmfvjnsh1n0buRQJF8MW6A28H9G0_d73e7a609443c2cc8d2904fc016ac5ea}`
+
+  ![flag6](/praktikumwireshark/6/flag6.png)
 
 > a. Apakah kamu menemukan fake flag? Tuliskan seluruhnya!
 
 > _a. Did you find the fake flag? Write it whole!_
 
-**Answer:** `put your answer here`
+**Answer:** `FakeFlag{JarkomGampang}`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `frame contains "flag.txt"`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, akan ada packet GET /flag.txt. Follow tcp stream lalu ketemu fake flagnya.`
 
 - Output result
 
-  `put your output result here`
+  ![6a](/praktikumwireshark/6/6a1.png)
+
+  ![6a](/praktikumwireshark/6/6a2.png)
 
   <br>
   <br>
@@ -439,19 +457,21 @@
 
 > _b. Write the written username and password! (format username:password)_
 
-**Answer:** `put your answer here`
+**Answer:** `Rey:123`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `frame contains "passwd"`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, akan ada packet GET /passwd.txt. Follow tcp stream lalu ketemu username dan passwordnya.`
 
 - Output result
 
-  `put your output result here`
+  ![6b](/praktikumwireshark/6/6b1.png)
+
+  ![6b](/praktikumwireshark/6/6b2.png)
 
   <br>
   <br>
@@ -460,25 +480,27 @@
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{tr414lel0_tr1ll1_xvd4avzh3yk3b0s0s9BQNXQDL07A8BQC_8d1df5a1c3575ef33d857d4bbe8365bd}`
+
+  ![flag7](/praktikumwireshark/7/flag7.png)
 
 > Apa nama gambar yang direquest oleh client? (tulis dengan ekstensinya)
 
 > _What is the image that is being requested by the client? (write with its extension)_
 
-**Answer:** `put your answer here`
+**Answer:** `donalbebek.jpg`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `http contains "jpg"`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, terdapat file GET /donalbebek.jpg`
 
 - Output result
 
-  `put your output result here`
+  ![7](/praktikumwireshark/7/7a.png)
 
   <br>
   <br>
@@ -487,25 +509,27 @@
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{y0u_4r3_s0_G00d_1n_F0r3nsic_BW1SX2507Y0G66UBYJ4G66M8Y92UNx45y4n69z5rxuqmxdzei7w86hlaa7_1b3ef29fe69adefcaf9fdb208eb5c916}`
+
+  ![flag8](/praktikumwireshark/8/flag8.png)
 
 > a. Berapa banyak packet berbasis FTP yang terekam pada file pcapng? (with the data)
 
 > _a. How many FTP packets are recorded in the pcapng file? (with the data)_
 
-**Answer:** `put your answer here`
+**Answer:** `81`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp || ftp-data`
 
 - Explanation
 
-  `put your explanation here`
+  `Soal meminta jumlah paket FTP termasuk FTP-data. Masukkan filter dan terlihat jumlah paketnya 81.`
 
 - Output result
 
-  `put your output result here`
+  ![8a](/praktikumwireshark/8/8a.png)
 
   <br>
   <br>
@@ -514,19 +538,19 @@
 
 > _b. What is the client's username and password in FTP connection? (write in following format username:password)_
 
-**Answer:** `put your answer here`
+**Answer:** `Rey:password123lingangu`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp contains "USER" || ftp contains "PASS"`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, terdapat packet yang berisi USER dan PASS.`
 
 - Output result
 
-  `put your output result here`
+  ![8b](/praktikumwireshark/8/8b.png)
 
   <br>
   <br>
@@ -535,19 +559,21 @@
 
 > _c. Apa command client untuk melihat direktori server yang dikirimkan dalam request packet?_
 
-**Answer:** `put your answer here`
+**Answer:** `LIST`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp contains "USER" || ftp contains "PASS"`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, terdapat packet yang berisi USER dan PASS. Pilih salah satu packet dan follow tcp stream. Akan terlihat command yang dimasukkan client yaitu "LIST" untuk melihat direktori server.`
 
 - Output result
 
-  `put your output result here`
+  ![8c](/praktikumwireshark/8/8b.png)
+
+  ![8c](/praktikumwireshark/8/8c.png)
 
   <br>
   <br>
@@ -556,25 +582,27 @@
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{j4rk000000mmm_g4mpp4444n999999_57705888048i41L4h4wo3c6m1jm321k0ncoLJAVCO4ACLE1IDY_3ffdbc0bb1507a0cece30d62ab7ac8fc}`
+
+  ![flag9](/praktikumwireshark/9/flag9.png)
 
 > a. Apa alamat IP dari FTP server?
 
 > _a. What is the FTP server IP Address?_
 
-**Answer:** `put your answer here`
+**Answer:** `172.16.16.101`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah memasukkan filter, hanya ada 2 ip yaitu 172.16.16.101 dan 172.16.16.102. IP server adalah 172.16.16.101, bisa dilihat dari packet yang merupakan response dari server berasal dari src 172.16.16.101.`
 
 - Output result
 
-  `put your output result here`
+  ![9a](/praktikumwireshark/9/9a.png)
 
   <br>
   <br>
@@ -583,19 +611,21 @@
 
 > _b. How many files are there inside the FTP server directory?_
 
-**Answer:** `put your answer here`
+**Answer:** `7`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp-data && tcp.len>0`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, follow tcp stream paket "LIST", akan terlihat file-file yang ada berjumlah 7. ./ipynb_checkpoints merupakan direktori sehingga tidak dihitung.`
 
 - Output result
 
-  `put your output result here`
+  ![9b](/praktikumwireshark/9/9b1.png)
+
+  ![9b](/praktikumwireshark/9/9b2.png)
 
   <br>
   <br>
@@ -604,19 +634,21 @@
 
 > _c. What are the filenames used in the page.html? (write the filebames with their extensions and separate them with comma ',')_
 
-**Answer:** `put your answer here`
+**Answer:** `pokijan.jpg,reserach_center.jpg`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp-data`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, follow tcp stream ke paket RETR page.html, akan terlihat image file yang digunakan.`
 
 - Output result
 
-  `put your output result here`
+  ![9c](/praktikumwireshark/9/9c1.png)
+
+  ![9c](/praktikumwireshark/9/9c2.png)
 
   <br>
   <br>
@@ -625,25 +657,29 @@
 
 - Flag
 
-  `put your flag here`
+  `JARKOM25{f1nisssshs55s5s533s_l1n333ee333E3_368610386029104ihhgwcdq4345215123123KUIEURCA5BOBVYJ_9602700ff00a0014a81bc0e18fa50573}`
+
+  ![flag10](/praktikumwireshark/10/flag10.png)
 
 > a. Apa nama file yang mengandung string terencode?
 
 > _a. What is the filename that contains encoded string?_
 
-**Answer:** `put your answer here`
+**Answer:** `secret.txt`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp-data`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, terdapat file secret.txt. Follow tcp stream lalu akan terlihat string base64.`
 
 - Output result
 
-  `put your output result here`
+  ![10a](/praktikumwireshark/10/10ab1.png)
+
+  ![10a](/praktikumwireshark/10/10a2.png)
 
   <br>
   <br>
@@ -652,19 +688,19 @@
 
 > _b. What is the filename of the previous file copy?_
 
-**Answer:** `put your answer here`
+**Answer:** `secret1.txt`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp-data`
 
 - Explanation
 
-  `put your explanation here`
+  `Setelah masukkan filter, terdapat file secret1.txt. Follow tcp stream, akan terlihat bahwa isinya sama dengan file sebelumnya yaitu secret.txt.`
 
 - Output result
 
-  `put your output result here`
+  ![10b](/praktikumwireshark/10/10ab1.png)
 
   <br>
   <br>
@@ -673,23 +709,25 @@
 
 > _c. Apa decoded string dari file tersebut?_
 
-**Answer:** `put your answer here`
+**Answer:** `Pada suatu hari Rey bertemu dengan Nailong the Milk Dragon. Ketika bertemu, Rey mengajarkan Nailong apa itu Jaringan Komputer. Nailong pun senang karena ternyata Jaringan Komputer itu gampang.`
 
 - Filter expression
 
-  `put your filter here (if any)`
+  `ftp-data`
 
 - Explanation
 
-  `put your explanation here`
+  `Decode base64 dari file secret1.txt menggunakan tools online atau command linux.`
 
 - Output result
 
-  `put your output result here`
+  ![10c](/praktikumwireshark/10/10c.png)
 
   <br>
   <br>
 
 ## Summary
+  `Pada praktikum wireshark ini mengajarkan saya lebih dalam tentang wireshark dan juga protokol-protokol yang ada, serta betapa bergunanya wireshark dalam sniffing packet, terutama packet-packet yang tidak dienkripsi (contoh: HTTP, FTP).`
 
 ## Problems
+  `Kehabisan waktu untuk mengerjakan nomor 5 dan belum nemu jawaban untuk soal 2 saat praktikum. Untuk pengerjaan revisi tidak ada kesulitan.`
